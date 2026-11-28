@@ -1,10 +1,10 @@
 {
-  "name": "Mandarin Practice v5.14",
+  "name": "Mandarin Practice v5.15",
   "short_name": "Mandarin",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f6f3",
-  "theme_color": "#111111",
+  "background_color": "#f8f6f2",
+  "theme_color": "#6f8f7a",
   "lang": "en"
 }

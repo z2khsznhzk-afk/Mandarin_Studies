@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#6f8f7a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Mandarin Listening Practice</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root{
-      --bg:#f6f6f3; --card:#ffffff; --ink:#111111; --muted:#666;
-      --line:#deded7; --accent:#d7ff3e; --soft:#eef0e8; --danger:#b42318;
+      --bg:#f8f6f2; --card:#ffffff; --ink:#26343a; --muted:#6b7579;
+      --line:#dfe3df; --accent:#e5efb7; --soft:#f0f3ee; --danger:#a8463d;
+      --sage:#eaf3ec; --blue:#edf4fa; --peach:#fff1e8; --lav:#f3eef9; --butter:#fff8df; --rose:#faeeee;
+      --sage-strong:#6f8f7a; --blue-strong:#6e8fa8; --lav-strong:#8a79a0; --peach-strong:#b47f61; --butter-strong:#9d8847;
       --radius:18px;
     }
     *{box-sizing:border-box}
@@ -175,7 +177,7 @@
     .dictation-suggestions{margin-top:10px;padding:10px;border:1px dashed #d7b25a;border-radius:11px;background:#fff9e8;font-size:.84rem}
     .dictation-suggestion-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   
-    /* v5.14 navigation + clean views */
+    /* v5.15 navigation + adaptive views */
     .app-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 12px;position:sticky;top:0;z-index:45;background:rgba(246,246,243,.96);backdrop-filter:blur(12px);padding:8px 0}
     .app-nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 5px;font-size:.78rem;font-weight:750;white-space:nowrap}
     .app-nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -206,14 +208,29 @@
     .mic-active{background:#ffe8e5!important;border-color:#d4746a!important}
     .compact-note{font-size:.78rem;color:var(--muted);line-height:1.4}
 
+    /* v5.15 soft colour system + adaptive learning */
+    header{background:linear-gradient(135deg,var(--blue),var(--sage));border:1px solid #dfe8df;border-radius:20px;padding:12px 14px}
+    .version-chip{display:inline-flex;vertical-align:middle;margin-left:7px;padding:3px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.68rem;color:var(--muted)}
+    .app-nav button:nth-child(1){background:var(--blue)}.app-nav button:nth-child(2){background:var(--sage)}.app-nav button:nth-child(3){background:var(--lav)}.app-nav button:nth-child(4){background:var(--butter)}.app-nav button:nth-child(5){background:var(--peach)}
+    .app-nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    #modeCard{background:linear-gradient(180deg,#fff,var(--blue))} #studyCard{border-color:#d6e5f0} #lessonManagerCard,#islandsCard{border-color:#d9e8dc} #vocabCard,#vocabularyExposureCard{border-color:#e1d8ed} #studyCounterCard,#dailyProgressCard{border-color:#eadfae} #settingsCard{border-color:#efdccc}
+    .mode-switch button:nth-child(1){background:#eef6fb}.mode-switch button:nth-child(2){background:#edf5ee}.mode-switch button:nth-child(3){background:#f5eff9}.mode-switch button:nth-child(4){background:#fff5e8}.mode-switch button:nth-child(5){background:#f9eeee}
+    .mode-switch button.active{background:var(--ink);color:#fff}
+    .coverage-wrap{margin-top:8px}.coverage-line{height:9px;border-radius:999px;background:#ecefeb;overflow:hidden}.coverage-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#9fc8ab,#b8d5c0)}
+    .difficulty-badge{display:inline-flex;border-radius:999px;padding:4px 8px;font-size:.73rem;font-weight:800}.difficulty-badge.easy{background:#e2f1e4;color:#315b3a}.difficulty-badge.comfortable{background:#edf2d9;color:#586229}.difficulty-badge.challenging{background:#fff0d6;color:#74551d}.difficulty-badge.hard{background:#f8e2df;color:#7a342d}
+    .vocab-suggestions{margin:12px 0;padding:12px;border:1px solid #e1d8ed;border-radius:14px;background:var(--lav)}
+    .suggestion-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.suggestion-chip{border:1px solid #d7cce5;border-radius:999px;padding:7px 10px;background:#fff;font-size:.82rem}.suggestion-chip strong{margin-right:5px}
+    .island-card{background:linear-gradient(180deg,#fff,var(--sage))}.island-list{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.island-chip{border:1px solid #bfd4c4;background:#fff;border-radius:999px;padding:7px 10px;font-size:.82rem}.island-chip.active{background:#dcebdd;font-weight:800}.island-editor{padding:10px;border:1px solid #cfe0d3;border-radius:13px;background:rgba(255,255,255,.72);margin-top:10px}.island-add-grid{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:700px){.island-add-grid{grid-template-columns:1fr 1fr 1fr auto}}
+    .island-badge{display:inline-flex;border-radius:999px;padding:3px 7px;background:#dcebdd;color:#315b3a;font-size:.7rem;font-weight:800;margin-left:5px}
+    .context-heading{font-size:.78rem;font-weight:800;color:#59656a;margin-top:10px}.context-source{font-size:.7rem;color:#7c8588}
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
       <div>
-        <h1>Mandarin Listening Practice</h1>
-        <div class="sub">15-lesson offline workspace · Listening · Reading · Review · Dictation · Conversation</div>
+        <h1>Mandarin Listening Practice <span class="version-chip">v5.15</span></h1>
+        <div class="sub">15-lesson adaptive workspace · Listening · Reading · Review · Dictation · Conversation</div>
       </div>
       <div>
         <div class="status" id="appStatus">Starting…</div>
@@ -379,7 +396,7 @@
       <section class="card" id="vocabularyExposureCard">
         <div class="study-counter-head">
           <div>
-            <strong>Vocabulary exposure · v5.14</strong>
+            <strong>Vocabulary exposure · v5.15</strong>
             <div class="tiny">Every completed sentence study is segmented automatically. You do not need to tap words for them to be counted. Listening read twice counts as one sentence encounter.</div>
           </div>
           <span class="mode-badge" id="exposureTrackingStatus">Automatic</span>
@@ -391,7 +408,7 @@
           <div class="exposure-box"><div class="study-count-title">Mode encounters</div><div class="exposure-modes" id="exposureModeTotals">L 0 · R 0 · Review 0 · D 0 · Conversation 0</div></div>
         </div>
         <div style="margin-top:10px"><strong class="small">Frequently encountered content words</strong><div class="tracked-cloud" id="exposureTopWords"></div></div>
-        <div class="tiny" style="margin-top:9px">A word is <strong>not</strong> promoted to Known merely because it has many encounters. New / Learning / Familiar / Known remain your deliberate vocabulary statuses. v5.14 keeps the v5.13 reconstructed exposure totals from the sentence study counts already stored by previous versions.</div>
+        <div class="tiny" style="margin-top:9px">A word is <strong>not</strong> promoted to Known merely because it has many encounters. New / Learning / Familiar / Known remain your deliberate vocabulary statuses. v5.15 keeps the reconstructed exposure totals from the sentence study counts already stored by previous versions.</div>
         <div class="profile-actions">
           <button class="btn" id="exportProfileBtn" type="button">Export Learning Profile</button>
           <button class="btn ghost" id="importProfileBtn" type="button">Import Learning Profile</button>
@@ -408,7 +425,7 @@
           </div>
           <div class="conversation-toolbar">
             <div><label class="small">Level</label><select id="conversationLevel"><option value="a1">A1 · very simple</option><option value="a2">A2 · short natural dialogue</option></select></div>
-            <div><label class="small">Situation</label><select id="conversationTopic"><option value="daily">Daily life</option><option value="work">Work</option><option value="travel">Travel</option><option value="friends">Friends</option><option value="random">Random mix</option></select></div>
+            <div><label class="small">Situation</label><select id="conversationTopic"><option value="daily">Daily life</option><option value="work">Work</option><option value="travel">Travel</option><option value="friends">Friends</option><option value="random">Random mix</option><option value="island">My Mandarin · Language Islands</option></select></div>
             <div class="btnrow" style="align-items:end"><button class="btn ghost" id="conversationNewBtn" type="button">New conversation</button></div>
           </div>
           <div class="conversation-history" id="conversationHistory"><div class="tiny">Your current conversation will appear here.</div></div>
@@ -438,7 +455,7 @@
             <div class="conversation-stat"><span class="tiny">Words comprehended</span><strong id="conversationComprehended">0</strong></div>
             <div class="conversation-stat"><span class="tiny">Words actively used</span><strong id="conversationActiveWords">0</strong></div>
           </div>
-          <div class="compact-note" style="margin-top:8px">A prompt word counts as comprehended when you tap “I understood” or answer before revealing help. Words in your Chinese answer count as active use. If you reveal Chinese/pinyin/English first, active use is recorded as prompted rather than spontaneous.</div>
+          <div class="compact-note" style="margin-top:8px">A prompt word counts as comprehended when you tap “I understood” or answer before revealing help. Words in your Chinese answer count as active use. If you reveal Chinese/pinyin/English first, active use is recorded as prompted rather than spontaneous. Choose <strong>My Mandarin</strong> to practise questions stored in your Language Islands; other topics preferentially recycle Learning/Familiar vocabulary.</div>
         </div>
         <div id="sentenceStudyContent">
         <div class="current-progress">
@@ -561,6 +578,11 @@
           </div>
           <div class="btnrow" style="margin-top:8px"><button class="btn ghost" id="vocabUseSelectionBtn" type="button">Use selected Chinese text</button></div>
         </div>
+        <div class="vocab-suggestions" id="vocabSuggestions">
+          <strong>Suggested progression</strong>
+          <div class="tiny">Based on exposure across modes, Dictation performance and active Conversation use. Nothing is promoted automatically.</div>
+          <div class="suggestion-list" id="vocabSuggestionList"></div>
+        </div>
         <div id="vocabEmpty" class="empty">Tap a Chinese word in a lesson, or add a word/phrase above.</div>
         <div id="vocabContent" class="hidden">
           <div class="vocab-practice">
@@ -592,6 +614,29 @@
             <button class="btn" id="exportRevisionBtn">Export revision sentences TXT</button>
           </div>
           <div class="vocab-list" id="vocabList"></div>
+        </div>
+      </section>
+
+      <section class="card island-card" id="islandsCard">
+        <div class="study-counter-head">
+          <div><strong>My Mandarin · Language Islands</strong><div class="tiny">Personal material that uses the same Listening, Reading, Review, Dictation and Conversation system as your other lessons.</div></div>
+          <span class="mode-badge" id="islandCountBadge">0 islands</span>
+        </div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn accent" id="loadIslandBtn" type="button">Load Island TXT</button>
+          <input id="islandFileInput" type="file" accept=".txt,text/plain" multiple class="hidden" />
+          <button class="btn ghost" id="toggleIslandBtn" type="button">Mark active lesson as Language Island</button>
+        </div>
+        <div class="island-list" id="islandList"></div>
+        <div class="island-editor hidden" id="islandEditor">
+          <strong>Add a personal sentence to the active island</strong>
+          <div class="tiny">Pinyin is optional. Added sentences become available immediately in all sentence-based study modes.</div>
+          <div class="island-add-grid" style="margin-top:8px">
+            <input id="islandEnglishInput" type="text" placeholder="English" />
+            <input id="islandChineseInput" type="text" placeholder="中文" />
+            <input id="islandPinyinInput" type="text" placeholder="Pinyin (optional)" />
+            <button class="btn primary" id="islandAddSentenceBtn" type="button">Add sentence</button>
+          </div>
         </div>
       </section>
 
@@ -644,7 +689,7 @@
 <script>
 (() => {
   'use strict';
-  const APP_VERSION = '5.14';
+  const APP_VERSION = '5.15';
   const MAX_LESSONS = 15;
   const GAP_OPTIONS = [2,3,4,5,7,10];
   const DB_NAME = 'mandarin-listening-workspace';
@@ -663,7 +708,7 @@
     counter:$('counter'), knownCounter:$('knownCounter'), currentStudyCounts:$('currentStudyCounts'), allStudyCounts:$('allStudyCounts'), dailyStreak:$('dailyStreak'), dailyTodayTotal:$('dailyTodayTotal'), dailyTodayBreakdown:$('dailyTodayBreakdown'), dailyWeekTotal:$('dailyWeekTotal'), dailyWeekBreakdown:$('dailyWeekBreakdown'), dailyBestStreak:$('dailyBestStreak'), dailyHistory:$('dailyHistory'), exposureTrackingStatus:$('exposureTrackingStatus'), exposureUniqueWords:$('exposureUniqueWords'), exposureTotalEncounters:$('exposureTotalEncounters'), exposureKnownWords:$('exposureKnownWords'), exposureSavedStatus:$('exposureSavedStatus'), exposureModeTotals:$('exposureModeTotals'), exposureTopWords:$('exposureTopWords'), exportProfile:$('exportProfileBtn'), importProfile:$('importProfileBtn'), importProfileInput:$('importProfileInput'), enableCounterReset:$('enableCounterReset'), counterResetActions:$('counterResetActions'), resetListeningCount:$('resetListeningCount'), resetReadingCount:$('resetReadingCount'), resetReviewCount:$('resetReviewCount'), resetDictationCount:$('resetDictationCount'), resetAllCounts:$('resetAllCounts'), english:$('englishText'), chinese:$('chineseText'), pinyin:$('pinyinText'), englishActions:$('englishReviewActions'), revealChinese:$('revealChineseBtn'), listenHiddenMandarin:$('listenHiddenMandarinBtn'), revealReviewPinyin:$('revealReviewPinyinBtn'),
     readRevealed:$('readRevealedBtn'), continueEnglish:$('continueEnglishBtn'), readingGeneralSettings:$('readingGeneralSettings'), readingOverrideEnabled:$('readingOverrideEnabled'), readingGeneralOptions:$('readingGeneralOptions'), readingGeneralEnglish:$('readingGeneralEnglish'), readingGeneralPinyin:$('readingGeneralPinyin'), readingGeneralAuto:$('readingGeneralAuto'), readingGeneralStatus:$('readingGeneralStatus'), readingActions:$('readingActions'), readingSentenceEnglish:$('readingSentenceEnglish'), readingSentencePinyin:$('readingSentencePinyin'), readingSentenceAuto:$('readingSentenceAuto'), readingPlayOnce:$('readingPlayOnceBtn'), readingSentenceStatus:$('readingSentenceStatus'), dictationActions:$('dictationActions'), dictationRepeatCount:$('dictationRepeatCount'), dictationLength:$('dictationLength'), dictationListen:$('dictationListenBtn'), dictationInput:$('dictationInput'), dictationCheck:$('dictationCheckBtn'), dictationTryAgain:$('dictationTryAgainBtn'), dictationShowAnswer:$('dictationShowAnswerBtn'), dictationNext:$('dictationNextBtn'), dictationFeedback:$('dictationFeedback'), dictationDiff:$('dictationDiff'), dictationStatus:$('dictationStatus'), dictationStats:$('dictationStats'), listeningGapControls:$('listeningGapControls'), currentGap:$('currentGap'), effectiveGap:$('effectiveGapLabel'), lessonName:$('lessonName'), lessonMeta:$('lessonMeta'),
     knownToggle:$('knownToggle'), knownToggleText:$('knownToggleText'), knownBadge:$('knownBadge'), allKnownToggle:$('allKnownToggle'), allKnownToggleText:$('allKnownToggleText'), allActive:$('allActiveBtn'), allKnownStatus:$('allKnownStatus'), toggleLessonList:$('toggleLessonListBtn'), rename:$('renameBtn'), remove:$('removeLessonBtn'), lessonVocabSummary:$('lessonVocabSummary'), list:$('lessonList'), prev:$('prevBtn'), play:$('playBtn'), pause:$('pauseBtn'), stop:$('stopBtn'), next:$('nextBtn'),
-    conversationActions:$('conversationActions'), sentenceStudyContent:$('sentenceStudyContent'), conversationLevel:$('conversationLevel'), conversationTopic:$('conversationTopic'), conversationNew:$('conversationNewBtn'), conversationHistory:$('conversationHistory'), conversationPromptChinese:$('conversationPromptChinese'), conversationPromptPinyin:$('conversationPromptPinyin'), conversationPromptEnglish:$('conversationPromptEnglish'), conversationListen:$('conversationListenBtn'), conversationUnderstood:$('conversationUnderstoodBtn'), conversationShowChinese:$('conversationShowChineseBtn'), conversationShowPinyin:$('conversationShowPinyinBtn'), conversationShowEnglish:$('conversationShowEnglishBtn'), conversationInput:$('conversationInput'), conversationSend:$('conversationSendBtn'), conversationMic:$('conversationMicBtn'), conversationClear:$('conversationClearBtn'), conversationFeedback:$('conversationFeedback'), conversationTurns:$('conversationTurns'), conversationHeard:$('conversationHeard'), conversationComprehended:$('conversationComprehended'), conversationActiveWords:$('conversationActiveWords'), conversationLevelBadge:$('conversationLevelBadge'), replaceDialog:$('replaceDialog'), replaceList:$('replaceList'), cancelReplace:$('cancelReplaceBtn')
+    islandsCard:$('islandsCard'), islandCountBadge:$('islandCountBadge'), loadIsland:$('loadIslandBtn'), islandFileInput:$('islandFileInput'), toggleIsland:$('toggleIslandBtn'), islandList:$('islandList'), islandEditor:$('islandEditor'), islandEnglishInput:$('islandEnglishInput'), islandChineseInput:$('islandChineseInput'), islandPinyinInput:$('islandPinyinInput'), islandAddSentence:$('islandAddSentenceBtn'), vocabSuggestions:$('vocabSuggestions'), vocabSuggestionList:$('vocabSuggestionList'), conversationActions:$('conversationActions'), sentenceStudyContent:$('sentenceStudyContent'), conversationLevel:$('conversationLevel'), conversationTopic:$('conversationTopic'), conversationNew:$('conversationNewBtn'), conversationHistory:$('conversationHistory'), conversationPromptChinese:$('conversationPromptChinese'), conversationPromptPinyin:$('conversationPromptPinyin'), conversationPromptEnglish:$('conversationPromptEnglish'), conversationListen:$('conversationListenBtn'), conversationUnderstood:$('conversationUnderstoodBtn'), conversationShowChinese:$('conversationShowChineseBtn'), conversationShowPinyin:$('conversationShowPinyinBtn'), conversationShowEnglish:$('conversationShowEnglishBtn'), conversationInput:$('conversationInput'), conversationSend:$('conversationSendBtn'), conversationMic:$('conversationMicBtn'), conversationClear:$('conversationClearBtn'), conversationFeedback:$('conversationFeedback'), conversationTurns:$('conversationTurns'), conversationHeard:$('conversationHeard'), conversationComprehended:$('conversationComprehended'), conversationActiveWords:$('conversationActiveWords'), conversationLevelBadge:$('conversationLevelBadge'), replaceDialog:$('replaceDialog'), replaceList:$('replaceList'), cancelReplace:$('cancelReplaceBtn')
   };
 
   let state = {
@@ -1379,6 +1424,35 @@
     state.vocabFilter=(old==='all'||seen.has(old))?old:'all';
     els.vocabFilter.value=state.vocabFilter;
   }
+  function findTermContexts(term,limit=8){
+    const out=[],seen=new Set(); if(!term)return out;
+    state.lessons.forEach(l=>(l.sentences||[]).forEach((s,i)=>{ if((s.chinese||'').includes(term)){ const k=`${l.id}|${i}`; if(!seen.has(k)){seen.add(k);out.push({lessonId:l.id,lessonName:l.name,sentenceIndex:i,english:s.english||'',chinese:s.chinese||'',pinyin:s.pinyin||''});} } }));
+    return out.slice(0,limit);
+  }
+  function exposureModeBreadth(e){ return ['listening','reading','review','dictation','conversationHeard'].reduce((n,k)=>n+((Number(e?.[k])||0)>0?1:0),0); }
+  function vocabularySuggestions(limit=10){
+    normalizeWordExposure(); normalizeVocabulary(); const out=[];
+    Object.values(state.wordExposure).filter(e=>e.type!=='phrase'&&!EXPOSURE_STOPWORDS.has(e.term)).forEach(e=>{
+      const saved=vocabularyEntry(e.term), total=Number(e.total)||0, breadth=exposureModeBreadth(e), errors=Number(e.dictationErrors)||0, active=Number(e.conversationActive)||0;
+      let target=null;
+      if(saved && saved.status!=='known' && total>=15 && breadth>=3 && errors<=1 && (active>=1 || total>=25)) target='known';
+      else if(saved && ['new','learning'].includes(saved.status) && total>=6 && (breadth>=2||total>=10)) target='familiar';
+      else if(!saved && total>=10 && breadth>=2) target='familiar';
+      if(target) out.push({term:e.term,target,total,breadth,active,errors,saved:!!saved});
+    });
+    const rank={known:2,familiar:1}; return out.sort((a,b)=>rank[b.target]-rank[a.target]||b.total-a.total||a.term.localeCompare(b.term,'zh')).slice(0,limit);
+  }
+  function applyVocabularySuggestion(item){
+    let x=vocabularyEntry(item.term);
+    if(!x){ const ctx=findTermContexts(item.term,1)[0]; if(ctx){ const l=state.lessons.find(z=>z.id===ctx.lessonId), s=l?.sentences?.[ctx.sentenceIndex]; addVocabularyTerm(item.term,'word',l,s,ctx.sentenceIndex,false); } else addVocabularyTerm(item.term,'word',null,null,0,false); x=vocabularyEntry(item.term); }
+    if(x){ x.status=item.target; x.updatedAt=Date.now(); saveState(); renderVocabulary(); renderVocabularyExposure(); renderLessonVocabularyStats(); }
+  }
+  function renderVocabularySuggestions(){
+    if(!els.vocabSuggestionList)return; const items=vocabularySuggestions(); els.vocabSuggestionList.innerHTML='';
+    if(!items.length){ els.vocabSuggestionList.innerHTML='<span class="tiny">No strong suggestions yet. Keep studying and the app will propose words when enough evidence accumulates.</span>'; return; }
+    items.forEach(item=>{ const b=document.createElement('button'); b.type='button'; b.className='suggestion-chip'; b.innerHTML=`<strong>${escapeHTML(item.term)}</strong> → ${item.target==='known'?'Known':'Familiar'} · ${item.total} encounters`; b.title=`${item.breadth} modes · active ${item.active} · dictation errors ${item.errors}`; b.addEventListener('click',()=>applyVocabularySuggestion(item)); els.vocabSuggestionList.appendChild(b); });
+  }
+
   function renderVocabulary(){
     normalizeVocabulary();
     els.vocabCount.textContent=String(state.vocabulary.length);
@@ -1387,6 +1461,7 @@
     populateVocabFilter();
     els.vocabStatusFilter.value=state.vocabStatusFilter||'all';
     els.vocabTypeFilter.value=state.vocabTypeFilter||'all';
+    renderVocabularySuggestions();
     const items=filteredVocabulary();
     if(state.vocabIndex>=items.length) state.vocabIndex=Math.max(0,items.length-1);
     els.vocabEmpty.classList.toggle('hidden',items.length>0);
@@ -1410,11 +1485,11 @@
     const ve=exposureEntry(entry.term,false);
     els.vocabExposure.textContent=ve?`Exposure · Listening ${ve.listening||0} · Reading ${ve.reading||0} · Review ${ve.review||0} · Dictation ${ve.dictation||0} · Conversation heard ${ve.conversationHeard||0} · comprehended ${ve.conversationComprehended||0} · active ${ve.conversationActive||0} · Total heard/seen ${ve.total||0}${ve.dictationErrors?` · Dictation errors ${ve.dictationErrors}`:''}`:'Exposure · no recorded encounters yet';
     els.vocabContexts.innerHTML='';
-    const contexts=(entry.sources||[]).slice(0,5);
-    if(contexts.length>1){
-      contexts.forEach((c,i)=>{ const d=document.createElement('div'); d.className='vocab-context'; d.textContent=`${i+1}. ${sourceLessonNameFromSource(c)} · ${c.chinese||''}${c.english?` · ${c.english}`:''}`; els.vocabContexts.appendChild(d); });
-      if((entry.sources||[]).length>5){ const d=document.createElement('div'); d.className='tiny'; d.textContent=`+ ${(entry.sources||[]).length-5} more saved contexts`; els.vocabContexts.appendChild(d); }
-    }
+    const contexts=findTermContexts(entry.term,8);
+    if(contexts.length){
+      const h=document.createElement('div'); h.className='context-heading'; h.textContent='Examples in your loaded material'; els.vocabContexts.appendChild(h);
+      contexts.forEach((c,i)=>{ const d=document.createElement('div'); d.className='vocab-context'; d.innerHTML=`<strong>${i+1}. ${escapeHTML(c.chinese||'')}</strong>${c.english?`<br>${escapeHTML(c.english)}`:''}${c.pinyin?`<br><span class="context-source">${escapeHTML(c.pinyin)}</span>`:''}<br><span class="context-source">${escapeHTML(c.lessonName)} · sentence ${c.sentenceIndex+1}</span>`; els.vocabContexts.appendChild(d); });
+    } else { const d=document.createElement('div'); d.className='tiny'; d.textContent='No matching example is currently available in the loaded lessons.'; els.vocabContexts.appendChild(d); }
     els.vocabPrev.disabled=state.vocabIndex<=0; els.vocabNext.disabled=state.vocabIndex>=items.length-1;
     els.playSource.disabled=!src?.chinese;
     els.vocabList.innerHTML='';
@@ -1555,17 +1630,26 @@
     if(!state.conversation || typeof state.conversation!=='object') state.conversation={};
     const c=state.conversation;
     c.level=c.level==='a2'?'a2':'a1';
-    c.topic=['daily','work','travel','friends','random'].includes(c.topic)?c.topic:'daily';
+    c.topic=['daily','work','travel','friends','random','island'].includes(c.topic)?c.topic:'daily';
     c.index=Math.max(0,Number(c.index)||0); c.history=Array.isArray(c.history)?c.history.slice(-30):[];
     c.promptHeard=c.promptHeard===true; c.promptComprehended=c.promptComprehended===true; c.helpUsed=c.helpUsed===true; c.sessionId=Number(c.sessionId)||0;
     if(!state.conversationStats || typeof state.conversationStats!=='object') state.conversationStats={};
     ['turns','promptWordsHeard','wordsComprehended','activeWords','activeSpontaneous','activePrompted'].forEach(k=>state.conversationStats[k]=Math.max(0,Number(state.conversationStats[k])||0));
   }
+  function islandConversationPool(){
+    const qs=[]; state.lessons.filter(l=>l.isIsland===true).forEach(l=>(l.sentences||[]).forEach((s,i)=>{ if(/[？?]\s*$/.test(s.chinese||'') || /\?\s*$/.test(s.english||'')) qs.push({zh:s.chinese,py:s.pinyin||'',en:s.english||'',topic:'island',lessonId:l.id,sentenceIndex:i}); }));
+    return qs;
+  }
+  function promptProfileScore(p){
+    let score=0; segmentChinese(p.zh||'').forEach(x=>{ if(!x.word)return; const v=vocabularyEntry(x.text); if(v?.status==='learning')score+=4; else if(v?.status==='familiar')score+=3; else if(v?.status==='known')score+=1; const e=exposureEntry(x.text,false); if(e && (e.conversationActive||0)===0 && (e.total||0)>=4)score+=2; }); return score;
+  }
   function conversationPool(){
-    normalizeConversation();
-    const c=state.conversation;
-    if(c.topic==='random') return ['daily','work','travel','friends'].flatMap(k=>CONVERSATIONS[k][c.level].map(x=>({...x,topic:k})));
-    return CONVERSATIONS[c.topic][c.level].map(x=>({...x,topic:c.topic}));
+    normalizeConversation(); const c=state.conversation; let pool=[];
+    if(c.topic==='island') pool=islandConversationPool();
+    else if(c.topic==='random') pool=['daily','work','travel','friends'].flatMap(k=>CONVERSATIONS[k][c.level].map(x=>({...x,topic:k})));
+    else pool=CONVERSATIONS[c.topic][c.level].map(x=>({...x,topic:c.topic}));
+    if(!pool.length) pool=CONVERSATIONS.daily[c.level].map(x=>({...x,topic:'daily'}));
+    return pool.map((x,i)=>({...x,_i:i,_score:promptProfileScore(x)})).sort((a,b)=>b._score-a._score||a._i-b._i);
   }
   function currentConversationPrompt(){ const pool=conversationPool(); if(!pool.length) return null; return pool[state.conversation.index%pool.length]; }
   function resetConversationTurn(){ normalizeConversation(); state.conversation.promptHeard=false; state.conversation.promptComprehended=false; state.conversation.helpUsed=false; if(els.conversationInput) els.conversationInput.value=''; }
@@ -1635,14 +1719,34 @@
     const e=exposureEntry(term,false); return e && (e.total||0)>0 ? 'encountered' : 'new';
   }
   function lessonVocabularyStats(l=activeLesson()){
-    const set=new Set(); if(!l)return {total:0,new:0,learning:0,familiar:0,known:0,encountered:0};
+    const set=new Set(); if(!l)return {total:0,new:0,learning:0,familiar:0,known:0,encountered:0,coverage:0,difficulty:'New'};
     l.sentences.forEach(s=>segmentChinese(s.chinese||'').forEach(p=>{const t=(p.text||'').trim(); if(p.word&&t&&!EXPOSURE_STOPWORDS.has(t))set.add(t);}));
-    const out={total:set.size,new:0,learning:0,familiar:0,known:0,encountered:0}; set.forEach(t=>{out[vocabularyClassForTerm(t)]++;}); return out;
+    const out={total:set.size,new:0,learning:0,familiar:0,known:0,encountered:0}; set.forEach(t=>{out[vocabularyClassForTerm(t)]++;});
+    const covered=out.known+out.familiar+out.learning+out.encountered;
+    out.coverage=out.total?Math.round(100*covered/out.total):0;
+    out.difficulty=out.coverage>=95?'Easy':out.coverage>=90?'Comfortable':out.coverage>=80?'Challenging':'Hard';
+    return out;
   }
   function renderLessonVocabularyStats(){
-    if(!els.lessonVocabSummary)return; const l=activeLesson(); if(!l){els.lessonVocabSummary.innerHTML='';return;} const s=lessonVocabularyStats(l);
-    els.lessonVocabSummary.innerHTML=`<strong>Lesson vocabulary</strong> · ${s.total} unique content words<div class="lesson-vocab-pills"><span class="lesson-vocab-pill known">Known ${s.known}</span><span class="lesson-vocab-pill familiar">Familiar ${s.familiar}</span><span class="lesson-vocab-pill learning">Learning ${s.learning}</span><span class="lesson-vocab-pill encountered">Encountered ${s.encountered}</span><span class="lesson-vocab-pill new">New ${s.new}</span></div><div class="tiny" style="margin-top:6px">Statuses use your saved vocabulary. “Encountered” means the word has exposure history but no deliberate saved status yet.</div>`;
+    if(!els.lessonVocabSummary)return; const l=activeLesson(); if(!l){els.lessonVocabSummary.innerHTML='';return;} const s=lessonVocabularyStats(l); const dc=s.difficulty.toLowerCase();
+    els.lessonVocabSummary.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><strong>${l.isIsland?'★ Language Island':'Lesson vocabulary'}</strong><span class="difficulty-badge ${dc}">${s.difficulty}</span></div><div style="margin-top:5px"><strong>${s.coverage}% vocabulary coverage</strong> · ${s.total} unique content words</div><div class="coverage-wrap"><div class="coverage-line"><div class="coverage-fill" style="width:${s.coverage}%"></div></div></div><div class="lesson-vocab-pills"><span class="lesson-vocab-pill known">Known ${s.known}</span><span class="lesson-vocab-pill familiar">Familiar ${s.familiar}</span><span class="lesson-vocab-pill learning">Learning ${s.learning}</span><span class="lesson-vocab-pill encountered">Encountered ${s.encountered}</span><span class="lesson-vocab-pill new">New ${s.new}</span></div><div class="tiny" style="margin-top:6px">Coverage means previously encountered or deliberately saved vocabulary; genuinely New words are excluded. Difficulty is guidance only and never blocks a lesson.</div>`;
   }
+  function renderIslands(){
+    if(!els.islandsCard)return; const islands=state.lessons.filter(l=>l.isIsland===true), l=activeLesson();
+    els.islandCountBadge.textContent=`${islands.length} island${islands.length===1?'':'s'}`;
+    els.toggleIsland.textContent=l?.isIsland?'Remove Language Island label':'Mark active lesson as Language Island';
+    els.islandList.innerHTML='';
+    if(!islands.length) els.islandList.innerHTML='<span class="tiny">No Language Islands loaded yet. Use “Load Island TXT” for Island 01.</span>';
+    islands.forEach(x=>{ const b=document.createElement('button'); b.type='button'; b.className='island-chip'+(x.id===state.activeId?' active':''); b.textContent=`★ ${x.name}`; b.addEventListener('click',()=>switchLesson(x.id)); els.islandList.appendChild(b); });
+    els.islandEditor.classList.toggle('hidden',!l?.isIsland);
+  }
+  function addSentenceToActiveIsland(){
+    const l=activeLesson(); if(!l?.isIsland)return; const en=(els.islandEnglishInput.value||'').trim(), zh=(els.islandChineseInput.value||'').trim(), py=(els.islandPinyinInput.value||'').trim();
+    if(!en||!zh||!hasChinese(zh))return alert('Enter both English and a Chinese sentence.');
+    l.sentences.push({english:en,chinese:zh,pinyin:py,knownListening:false,knownReading:false,knownReview:false,knownDictation:false,gapOverride:null,readingShowEnglish:false,readingShowPinyin:false,readingAutoAdvance:false});
+    els.islandEnglishInput.value='';els.islandChineseInput.value='';els.islandPinyinInput.value='';saveState();render();
+  }
+
   function renderView(){
     const has=!!activeLesson(); state.view=['study','lessons','vocabulary','progress','settings'].includes(state.view)?state.view:'study';
     [els.viewStudy,els.viewLessons,els.viewVocabulary,els.viewProgress,els.viewSettings].forEach(b=>{if(b)b.classList.remove('active');});
@@ -1652,6 +1756,7 @@
     show(els.lessonTabsCard, has && (state.view==='study'||state.view==='lessons'));
     show(els.loadCard, !has || state.view==='lessons');
     show(els.modeCard, has && state.view==='study'); show(els.studyCard,has&&state.view==='study');
+    show(els.islandsCard,has&&state.view==='lessons');
     show(els.lessonManagerCard,has&&state.view==='lessons');
     show(els.settingsCard,has&&state.view==='settings');
     show($('studyCounterCard'),has&&state.view==='progress'); show($('dailyProgressCard'),has&&state.view==='progress');
@@ -1664,7 +1769,7 @@
     els.tabs.innerHTML='';
     state.lessons.forEach((l,idx)=>{
       const b=document.createElement('div'); b.className='tab'+(l.id===state.activeId?' active':''); b.setAttribute('role','button'); b.tabIndex=0;
-      const name=document.createElement('span'); name.className='name'; name.textContent=`${idx+1}. ${l.name}`;
+      const name=document.createElement('span'); name.className='name'; name.textContent=`${idx+1}. ${l.isIsland?'★ ':''}${l.name}`;
       const x=document.createElement('button'); x.className='x'; x.type='button'; x.textContent='×'; x.title='Remove lesson';
       x.addEventListener('click',ev=>{ev.stopPropagation(); removeLesson(l.id);});
       b.append(name,x); b.addEventListener('click',()=>switchLesson(l.id)); b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();switchLesson(l.id);}}); els.tabs.appendChild(b);
@@ -1674,7 +1779,7 @@
   }
 
   function render(){
-    renderTabs();
+    renderTabs(); renderIslands();
     const l=activeLesson();
     const has=!!l;
     els.workspace.classList.toggle('hidden',!has); els.empty.classList.toggle('hidden',has);
@@ -1869,10 +1974,10 @@
 
   function scrollCurrentIntoView(){ setTimeout(()=>{ const r=els.list.querySelector('.row.active'); r?.scrollIntoView({block:'nearest',behavior:'smooth'}); },30); }
 
-  async function addLessonFromText(name,text){
+  async function addLessonFromText(name,text,isIsland=false){
     const sentences=parseLesson(text);
     if(!sentences.length) throw new Error('No English–Chinese sentence pairs were detected.');
-    const lesson={ id:uid(), name:name||'Untitled lesson', sentences, globalGap:'auto', currentIndex:0, listVisible:true, readingOverrideEnabled:false, readingGeneralEnglish:false, readingGeneralPinyin:false, readingGeneralAuto:false };
+    const lesson={ id:uid(), name:name||'Untitled lesson', sentences, isIsland:isIsland===true, globalGap:'auto', currentIndex:0, listVisible:true, readingOverrideEnabled:false, readingGeneralEnglish:false, readingGeneralPinyin:false, readingGeneralAuto:false };
     if(state.lessons.length < MAX_LESSONS){
       state.lessons.push(lesson); state.activeId=lesson.id; saveState(); render(); return true;
     }
@@ -2181,6 +2286,15 @@
     try{ await addLessonFromText(`Pasted lesson ${state.lessons.length+1}`,text); els.pasteBox.value=''; }
     catch(e){ alert(e.message); }
   });
+  els.loadIsland.addEventListener('click',()=>els.islandFileInput.click());
+  els.islandFileInput.addEventListener('change',async ev=>{
+    const files=[...ev.target.files]; if(!files.length)return; let ok=0,errors=[];
+    for(const f of files){ try{ const text=await f.text(); await addLessonFromText(f.name.replace(/\.txt$/i,''),text,true); ok++; }catch(e){errors.push(`${f.name}: ${e.message}`);} }
+    els.fileStatus.textContent=`Loaded ${ok} Language Island${ok===1?'':'s'}${errors.length?'. '+errors.join(' | '):'.'}`; ev.target.value='';
+  });
+  els.toggleIsland.addEventListener('click',()=>{ const l=activeLesson(); if(!l)return; l.isIsland=!l.isIsland; saveState(); render(); });
+  els.islandAddSentence.addEventListener('click',addSentenceToActiveIsland);
+
   [els.viewStudy,els.viewLessons,els.viewVocabulary,els.viewProgress,els.viewSettings].forEach(btn=>btn?.addEventListener('click',()=>{ state.view=btn.dataset.view; saveState(); render(); if(state.view==='vocabulary')setTimeout(()=>els.vocabCard.scrollIntoView({behavior:'smooth',block:'start'}),30); }));
   els.modeChinese.addEventListener('click',()=>{ stopPlayback(false); state.mode='chinese'; beginStudyVisit(); resetTemporaryReveals(); saveState(); render(); });
   els.modeReading.addEventListener('click',()=>{ stopPlayback(false); state.mode='reading'; beginStudyVisit(); resetTemporaryReveals(); saveState(); render(); });
@@ -2317,7 +2431,7 @@
     fillGapSelect(els.globalGap,false); fillGapSelect(els.currentGap,true,{globalGap:'auto'},null);
     try{ db=await openDB(); await loadState(); }catch(e){ console.warn('IndexedDB unavailable',e); }
     if(!Array.isArray(state.lessons)) state.lessons=[];
-    state.lessons=state.lessons.slice(0,MAX_LESSONS).map(l=>({...l,globalGap:l.globalGap==='auto'?'auto':(GAP_OPTIONS.includes(Number(l.globalGap))?Number(l.globalGap):2),currentIndex:Math.max(0,Math.min(Number(l.currentIndex)||0,(l.sentences?.length||1)-1)),listVisible:l.listVisible!==false,readingOverrideEnabled:l.readingOverrideEnabled===true,readingGeneralEnglish:l.readingGeneralEnglish===true,readingGeneralPinyin:l.readingGeneralPinyin===true,readingGeneralAuto:l.readingGeneralAuto===true,sentences:(l.sentences||[]).map(s=>{ const legacyKnown=s.known===true; const n={...s,knownListening:s.knownListening===true||legacyKnown,knownReading:s.knownReading===true||legacyKnown,knownReview:s.knownReview===true||legacyKnown,knownDictation:s.knownDictation===true,gapOverride:GAP_OPTIONS.includes(Number(s.gapOverride))?Number(s.gapOverride):null,readingShowEnglish:s.readingShowEnglish===true,readingShowPinyin:s.readingShowPinyin===true,readingAutoAdvance:s.readingAutoAdvance===true}; delete n.known; return n; })}));
+    state.lessons=state.lessons.slice(0,MAX_LESSONS).map(l=>({...l,isIsland:l.isIsland===true,globalGap:l.globalGap==='auto'?'auto':(GAP_OPTIONS.includes(Number(l.globalGap))?Number(l.globalGap):2),currentIndex:Math.max(0,Math.min(Number(l.currentIndex)||0,(l.sentences?.length||1)-1)),listVisible:l.listVisible!==false,readingOverrideEnabled:l.readingOverrideEnabled===true,readingGeneralEnglish:l.readingGeneralEnglish===true,readingGeneralPinyin:l.readingGeneralPinyin===true,readingGeneralAuto:l.readingGeneralAuto===true,sentences:(l.sentences||[]).map(s=>{ const legacyKnown=s.known===true; const n={...s,knownListening:s.knownListening===true||legacyKnown,knownReading:s.knownReading===true||legacyKnown,knownReview:s.knownReview===true||legacyKnown,knownDictation:s.knownDictation===true,gapOverride:GAP_OPTIONS.includes(Number(s.gapOverride))?Number(s.gapOverride):null,readingShowEnglish:s.readingShowEnglish===true,readingShowPinyin:s.readingShowPinyin===true,readingAutoAdvance:s.readingAutoAdvance===true}; delete n.known; return n; })}));
     if(!state.activeId || !state.lessons.some(l=>l.id===state.activeId)) state.activeId=state.lessons[0]?.id||null;
     state.mode=['chinese','reading','english','dictation','conversation'].includes(state.mode)?state.mode:'chinese';
     state.view=['study','lessons','vocabulary','progress','settings'].includes(state.view)?state.view:'study';

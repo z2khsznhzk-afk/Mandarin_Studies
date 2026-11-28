@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mandarin-listening-v5.14';
+const CACHE_NAME = 'mandarin-listening-v5.15';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', event => {
